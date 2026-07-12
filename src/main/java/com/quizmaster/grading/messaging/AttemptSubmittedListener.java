@@ -22,8 +22,7 @@ public class AttemptSubmittedListener {
     private final GradingService gradingService;
     private final GradingEventPublisher publisher;
 
-    @KafkaListener(topics = KafkaTopics.ATTEMPT_SUBMITTED, groupId = "grading-service",
-            autoStartup = "${app.kafka.enabled:true}")
+    @KafkaListener(topics = KafkaTopics.ATTEMPT_SUBMITTED, groupId = "grading-service")
     public void onAttemptSubmitted(GradingJob job) {
         log.info("Grading attempt {} ({} answers)", job.getAttemptUuid(),
                 job.getAnswers() == null ? 0 : job.getAnswers().size());
