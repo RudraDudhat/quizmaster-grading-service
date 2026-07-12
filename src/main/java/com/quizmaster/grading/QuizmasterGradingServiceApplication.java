@@ -3,6 +3,7 @@ package com.quizmaster.grading;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
+import org.springframework.kafka.annotation.EnableKafka;
 
 /**
  * Grading-service — the scoring engine.
@@ -15,6 +16,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
  */
 @SpringBootApplication
 @EnableFeignClients
+@EnableKafka
 public class QuizmasterGradingServiceApplication {
 
     public static void main(String[] args) {
