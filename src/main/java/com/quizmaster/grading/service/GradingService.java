@@ -50,7 +50,7 @@ public class GradingService {
      * attempt totals, keeping every other answer's already-computed mark.
      */
     public EssayGradingResult gradeEssay(GradingJob job, String questionUuid,
-            BigDecimal awardedRequested, Boolean isCorrect, String note) {
+                                         BigDecimal awardedRequested, Boolean isCorrect, String note) {
 
         Map<Long, JobQuestion> qMap = questionsById(job);
         BigDecimal maxMarks = BigDecimal.ZERO;
@@ -253,6 +253,11 @@ public class GradingService {
             passed = net.compareTo(nz(job.getPassMarks())) >= 0;
         }
 
+        // While any essay is still awaiting manual grading the score is only
+        // provisional (essays count as 0), so don't claim pass/fail yet.
+        // isPassed is set once the last essay is graded (pending == 0).
+        Boolean isPassed = pending == 0 ? passed : null;
+
         return AttemptGradedEvent.builder()
                 .attemptUuid(job.getAttemptUuid())
                 .quizUuid(job.getQuizUuid())
@@ -265,7 +270,7 @@ public class GradingService {
                 .negativeMarksDeducted(negative)
                 .totalMarksPossible(total)
                 .percentage(percentage)
-                .isPassed(passed)
+                .isPassed(isPassed)
                 .correctCount(correct)
                 .wrongCount(wrong)
                 .skippedCount(skipped)
